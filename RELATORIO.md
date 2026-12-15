@@ -110,3 +110,11 @@ Repositório: https://github.com/canalytlzt-art/meusite (**público**). Por isso
 - `index.html` virou **Resumo**: abertura, faixa com 4 números (YouTube 90 conferido em 15/12/2026, vaquinha, IP da WildZone, perfil) e blocos de Sobre mim, Portal (4 miniaturas), Redes, Episódio, WildZone (com Copiar IP) e Vaquinha (total, barra e fórmula quando houver dado). Cada bloco leva à página completa.
 - O menu do topo é o catálogo de áreas, com ponto colorido por bioma e a página atual marcada.
 - Testado: desktop 1280 e celular 390 sem overflow; miniaturas corrigidas (altura do HTML vencia o `aspect-ratio`). NÃO TESTADO: teclado, reduced-motion, Copiar IP real na página inicial.
+
+---
+
+# Etapa 6: retrato recortado na abertura
+- `assets/web/retrato-recorte.webp` (620×986, ~88 KB) gerado **localmente** a partir de `retrato.webp`, sem serviço externo: máscara por cor (pele/cabelo quentes contra piso neutro), maior componente, fechamento de buracos (fones, barba), borda suave e fade na base. Rosto, cabelo e orelhas não foram alterados; a camisa preta saiu junto com o fundo.
+- Na abertura: o recorte fica no lugar do portal, com luz ciano/violeta aplicada só sobre o corpo (usa o próprio recorte como máscara), brilho de borda, névoa na base e paralaxe de 7 px. No celular fica centralizado acima do nome. Se a imagem faltar (ex.: GitHub público), o bloco se esconde sozinho.
+- Testado: desktop 1440 e celular 390 (visual). NÃO TESTADO: reduced-motion, abertura em onda com o recorte (só 1 captura), bordas do cabelo em zoom alto.
+- O recorte está no `.gitignore` (é foto real).

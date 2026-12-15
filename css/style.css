@@ -492,3 +492,18 @@ html[data-fx="off"] .dc, .no-js .dc { display: none; }
 .top nav a:hover::before, .top nav a:focus-visible::before, .top nav a[aria-current="page"]::before { opacity: 1; transform: scale(1.25); }
 .top nav a[aria-current="page"] { color: var(--texto); font-weight: 600; }
 .top nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Retrato recortado, integrado à cena da abertura ---------- */
+.eu { position: absolute; z-index: 0; right: clamp(2%, 9vw, 14%); bottom: 0; height: 86%; margin: 0; pointer-events: none; transform: translate3d(calc(var(--mx) * 7px), calc(var(--my) * 5px), 0); }
+.eu[hidden] { display: none; }
+.eu img { height: 100%; width: auto; display: block; filter: contrast(1.05) saturate(.88) brightness(.93) drop-shadow(0 0 20px rgba(67, 232, 239, .35)); -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); }
+/* luz do portal e do roxo do fundo batendo só no corpo da pessoa (usa o próprio recorte como máscara) */
+.eu-luz { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(255deg, rgba(67, 232, 239, .5) 0, rgba(8, 123, 154, .12) 42%, rgba(171, 146, 255, .26) 100%); -webkit-mask-image: url("../assets/web/retrato-recorte.webp"); mask-image: url("../assets/web/retrato-recorte.webp"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.eu::after { content: ""; position: absolute; left: -35%; right: -35%; bottom: -3%; height: 40%; background: radial-gradient(ellipse at 50% 100%, rgba(67, 232, 239, .3), rgba(8, 60, 80, .6) 42%, transparent 72%); filter: blur(8px); }
+.intro .eu { animation: emerge 1.2s both; }
+@media (max-width: 700px) {
+  .hero { min-height: 47rem; }
+  .eu { left: 0; right: 0; width: fit-content; margin-inline: auto; top: 3.5rem; bottom: auto; height: 20rem; }
+  .hero-copy { padding-block: 21rem 3.5rem; }
+}
+html[data-fx="off"] .eu { transform: none; }

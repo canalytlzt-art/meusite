@@ -88,6 +88,7 @@ pages['index.html'] = layout({
   body: `<section class="hero sec" id="spawn" aria-labelledby="titulo">
   <div class="hero-bg"><img src="assets/web/spawn.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
   <div class="fg" aria-hidden="true"><i class="leaf l1"></i><i class="leaf l2"></i><i class="leaf l3"></i><i class="cube a"></i><i class="cube b"></i><i class="cube c"></i><i class="crystal"></i></div>
+  <figure class="eu"><img src="assets/web/retrato-recorte.webp" alt="Retrato de Gabriel Lorenzetti, o BielBR" width="620" height="986" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true"><span class="eu-luz" aria-hidden="true"></span></figure>
   <div class="wrap hero-copy">
     <h1 id="titulo" class="t-bielbr" data-t="BielBR">BielBR</h1>
     <p class="lead">Minecraft, treino e a comunidade que a gente constrói junto.</p>
