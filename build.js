@@ -2,7 +2,7 @@
 const fs = require('fs');
 
 /* Quando a vaquinha for validada, coloque o link oficial aqui (nunca invente um). */
-const VAQUINHA_URL = '';
+const VAQUINHA_URL = 'https://www.abacashi.com/vaquinha/upgradebielbr';
 
 const NAV = [
   ['index.html', 'Catálogo', 'agua'],
@@ -67,6 +67,7 @@ ${pager}
 <footer><p>BielBR · Gabriel Lorenzetti. Protótipo privado, não publicado.</p></footer>
 
 <script src="js/app.js" defer></script>
+<script src="js/vaquinha.js" defer></script>
 </body>
 </html>
 `;
@@ -105,7 +106,7 @@ pages['index.html'] = layout({
       ${tile('redes.html', 'mangue', 'Redes', 'YouTube e Instagram com cada número separado. As outras redes entram quando os perfis forem confirmados.')}
       ${tile('episodio.html', 'mar', 'Episódio de Minecraft', 'O episódio do canal, com o link direto para assistir no YouTube.')}
       ${tile('wildzone.html', 'mata', 'WildZone', 'A rede de servidores da comunidade, com o Full PvP Aqua em destaque e o IP para copiar.', 'dest')}
-      ${tile('apoio.html', 'ambar', 'Vaquinha', 'Apoie o criador de conteúdo. A campanha ainda está sendo validada.')}
+      ${tile('apoio.html', 'ambar', 'Vaquinha', 'Apoie o criador de conteúdo na vaquinha oficial.<span class="vq-chip" data-vq-chip hidden>Arrecadado: <b data-vq="total">—</b></span>')}
     </div>
   </div>
 </section>`,
@@ -257,8 +258,21 @@ pages['apoio.html'] = layout({
     <h1 id="t-apoio">Vaquinha</h1>
     <p>Apoie o criador de conteúdo e ajude o BielBR a continuar fazendo vídeos e construindo a comunidade.</p>
     ${VAQUINHA_URL
-      ? `<a class="btn btn-main ext" href="${VAQUINHA_URL}" target="_blank" rel="noopener">Abrir a vaquinha</a>`
-      : `<div class="caixa"><strong>Link em breve</strong><p>A vaquinha ainda não foi validada. Quando houver, o link oficial aparece aqui. Nenhuma chave de pagamento é mostrada antes disso.</p></div>`}
+      ? `<a class="btn btn-main ext" href="${VAQUINHA_URL}" target="_blank" rel="noopener">Apoiar na vaquinha</a>`
+      : `<div class="caixa"><strong>Link em breve</strong><p>A vaquinha ainda não foi validada.</p></div>`}
+    <section class="vq" id="vq" aria-labelledby="vq-t">
+      <h2 id="vq-t">Placar da vaquinha</h2>
+      <p class="vq-vazio" data-vq-vazio>Valor ainda não conectado. O total aparece aqui assim que o painel da vaquinha for ligado ao site.</p>
+      <div class="vq-corpo" data-vq-corpo hidden>
+        <p class="vq-total"><span data-vq="total">—</span></p>
+        <div class="vq-barra" role="img" aria-label="Progresso da meta"><i data-vq-barra></i></div>
+        <p class="vq-formula"><span data-vq="total">—</span> <i aria-hidden="true">÷</i> <span data-vq="meta">—</span> <i aria-hidden="true">=</i> <strong data-vq="pct">—</strong></p>
+        <p class="vq-formula"><span data-vq="meta">—</span> <i aria-hidden="true">−</i> <span data-vq="total">—</span> <i aria-hidden="true">=</i> faltam <strong data-vq="falta">—</strong></p>
+        <p class="vq-sub"><span data-vq="doacoes">—</span> doações · <span data-vq-quando>sem data</span></p>
+      </div>
+      <p class="vq-nota">O valor é conferido no painel da vaquinha e atualizado aqui; não é um contador ao vivo da Abacashi. Quando entra uma doação nova, o site inteiro comemora.</p>
+      ${'' /* botão de simulação injetado pelo JS só com ?demo=1 */}
+    </section>
   </div>
 </section>`,
 });

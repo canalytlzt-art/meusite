@@ -417,3 +417,35 @@ main { flex: 1; }
 .tile.dest { grid-column: span 2; background: linear-gradient(135deg, rgba(8, 123, 154, .35), rgba(101, 212, 119, .12)), var(--painel); }
 .tile.dest h3 { font-size: 1.9rem; color: var(--verde); }
 @media (max-width: 640px) { .tile.dest { grid-column: auto; } }
+
+/* ---------- Vaquinha: placar e efeito de doação ---------- */
+.vq { margin-top: 2.2rem; max-width: 40rem; padding: 1.4rem 1.5rem; background: rgba(16, 27, 43, .85); border: 1px solid var(--aco); border-left: 5px solid var(--alerta); }
+.vq h2 { font-size: 1.5rem; margin-bottom: .8rem; }
+.vq-total { margin: 0; font: 700 clamp(2.6rem, 8vw, 4rem)/1 var(--display); color: var(--alerta); font-variant-numeric: tabular-nums; }
+.vq-barra { height: .8rem; margin: 1rem 0; background: var(--aco); overflow: hidden; }
+.vq-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--alerta), var(--verde)); box-shadow: 0 0 12px rgba(255, 199, 125, .6); transition: width 1s cubic-bezier(.2, .8, .3, 1); }
+.vq-formula { margin: .2rem 0; font: 600 1.25rem var(--display); font-variant-numeric: tabular-nums; color: var(--texto); }
+.vq-formula i { font-style: normal; color: var(--ciano); margin-inline: .35rem; }
+.vq-formula strong { color: var(--verde); }
+.vq-sub, .vq-nota, .vq-vazio { color: var(--muted); font-size: .95rem; margin: .6rem 0 0; }
+.vq-demo { margin: 1rem 0 0; padding: .8rem; border: 1px dashed var(--violeta); color: var(--texto); }
+.vq-demo .btn { margin-top: .6rem; }
+.vq-chip { display: block; margin-top: .3rem; color: var(--alerta); font-weight: 600; }
+.vq-chip[hidden], [data-vq-vazio][hidden], [data-vq-corpo][hidden] { display: none; }
+#vq-toast { position: fixed; left: 50%; bottom: 1.2rem; z-index: 130; transform: translate(-50%, 140%); max-width: min(92vw, 30rem); padding: .9rem 1.3rem; background: var(--escuro-no-ciano); color: var(--texto); border: 2px solid var(--alerta); box-shadow: 0 0 24px rgba(255, 199, 125, .45); transition: transform .3s; pointer-events: none; }
+#vq-toast.on { transform: translate(-50%, 0); }
+
+.dc { position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden; }
+.dc .flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 199, 125, .55), rgba(67, 232, 239, .25) 40%, transparent 70%); mix-blend-mode: screen; animation: dc-flash 1.2s ease-out both; }
+.dc .ring { position: absolute; left: 50%; top: 50%; width: 20vmin; height: 20vmin; margin: -10vmin 0 0 -10vmin; border: 3px solid var(--ciano); border-radius: 50%; box-shadow: 0 0 24px var(--ciano); animation: dc-ring 1.6s ease-out both; }
+.dc .ring.r2 { border-color: var(--alerta); animation-delay: .2s; } .dc .ring.r3 { border-color: var(--violeta); animation-delay: .4s; }
+.dc b { position: absolute; top: -5vh; width: var(--s); height: var(--s); background: var(--c); box-shadow: 0 0 10px var(--c); animation: dc-moeda 2.4s var(--d) ease-in both; }
+@keyframes dc-flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dc-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(7); opacity: 0; } }
+@keyframes dc-moeda { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(110vh) rotate(var(--r)); opacity: .9; } }
+html.doacao .brand img { animation: dc-brilho 1.6s ease-out; }
+html.doacao .top { animation: dc-borda 1.6s ease-out; }
+@keyframes dc-brilho { 30% { filter: drop-shadow(0 0 12px var(--alerta)) brightness(1.5); } }
+@keyframes dc-borda { 30% { border-bottom-color: var(--alerta); box-shadow: 0 2px 22px rgba(255, 199, 125, .55); } }
+html[data-fx="off"] .dc, .no-js .dc { display: none; }
+@media (prefers-reduced-motion: reduce) { .dc { display: none !important; } #vq-toast { transition: none; } .vq-barra i { transition: none; } }

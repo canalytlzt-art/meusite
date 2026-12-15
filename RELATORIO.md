@@ -93,3 +93,13 @@ Repositório: https://github.com/canalytlzt-art/meusite (**público**). Por isso
 - Páginas são geradas por `build.js`. Links antigos `index.html#wildzone` etc. redirecionam para as novas páginas.
 - Testado: 7 páginas respondem 200, 1 h1 por página, item atual do menu correto, sem imagens quebradas nem overflow (1200 px), troca das 4 fotos e paralaxe na página do portal, redirecionamento de âncora. Não testado: celular nas novas páginas, teclado, reduced-motion.
 - Fotos reais: o repositório é público; o commit com as fotos está só local, no branch `fotos-privadas`.
+
+---
+
+# Etapa 4: vaquinha (Abacashi), placar animado e efeito de doação
+- Link oficial: https://www.abacashi.com/vaquinha/upgradebielbr (botão "Apoiar na vaquinha", `noopener`).
+- Placar em `apoio.html`: total, barra e duas fórmulas (`total ÷ meta = %` e `meta − total = faltam`) que rolam até o valor novo. Total também aparece no tile da vaquinha no catálogo quando houver dado.
+- Fonte dos dados: `data/vaquinha.json`, atualizado com `node atualizar-vaquinha.js --arrecadado N --meta N --doacoes N` (só valores conferidos no painel). Sem dados: "Valor ainda não conectado". Nenhum número inventado.
+- O navegador consulta o arquivo a cada 20 s (pausa com a aba oculta). Se o total subir, **qualquer página** mostra o efeito (flash, anéis, moedas voxel, brilho no cabeçalho) e um aviso em texto. Com efeitos desligados ou movimento reduzido, só o aviso em texto.
+- **Não é tempo real da Abacashi.** Ler a página da Abacashi por scraping não é permitido pelas regras do projeto nem pelo navegador (CORS). Tempo real exige API/webhook da Abacashi + um backend pequeno com segredo guardado fora do site.
+- Testes: estado sem dados PASSOU; simulação `apoio.html?demo=1` PASSOU (contagem rolando, anéis, aviso); doação detectada ao abrir outra página (R$ 100→150) PASSOU; detecção por consulta periódica com a página aberta (150→200) PASSOU; limpeza do efeito em ~3 s PASSOU. NÃO TESTADO: reduced-motion real, celular, leitor de tela, link da Abacashi aberto de fato.
