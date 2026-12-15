@@ -7,7 +7,7 @@ const VQ_ENDPOINT = process.env.VQ_ENDPOINT || '';
 const VAQUINHA_URL = 'https://www.abacashi.com/vaquinha/upgradebielbr';
 
 const NAV = [
-  ['index.html', 'Catálogo', 'agua'],
+  ['index.html', 'Resumo', 'agua'],
   ['sobre.html', 'Sobre mim', 'mata'],
   ['portal.html', 'Portal', 'agua'],
   ['redes.html', 'Redes', 'mangue'],
@@ -25,7 +25,7 @@ function layout({ file, title, desc, body, home = false }) {
   const idx = NAV.findIndex((n) => n[0] === file);
   const prev = idx > 0 ? NAV[idx - 1] : null, next = idx >= 0 && idx < NAV.length - 1 ? NAV[idx + 1] : null;
   const pager = home ? '' : `<nav class="pager wrap" aria-label="Navegar entre áreas">
-    <a href="index.html">Voltar ao catálogo</a>${next ? `<a href="${next[0]}">Próxima área: ${next[1]}</a>` : ''}
+    <a href="index.html">Voltar ao resumo</a>${next ? `<a href="${next[0]}">Próxima área: ${next[1]}</a>` : ''}
   </nav>`;
   const redirect = home ? `var m={"#sobre":"sobre","#portal":"portal","#placar":"redes","#episodio":"episodio","#wildzone":"wildzone","#apoio":"apoio","#bastidores":"apoio"};if(m[location.hash]){location.replace(m[location.hash]+".html");return}` : '';
   const intro = home ? `if(!red&&!off){c.add("js-fx");if(!seen&&!location.hash){c.add("intro");try{sessionStorage.setItem("bielbr-intro","1")}catch(e){}}}` : `if(!red&&!off)c.add("js-fx");`;
@@ -99,17 +99,74 @@ pages['index.html'] = layout({
   </div>
 </section>
 
-<section class="catalogo sec" id="catalogo" aria-labelledby="t-cat">
+<section class="faixa" aria-label="Números principais">
+  <ul class="wrap faixa-lista">
+    <li><span class="fx-n">90</span><span>inscritos no YouTube<small>conferido em 15/12/2026</small></span></li>
+    <li><span class="fx-n"><span data-vq="total" class="vq-chip-n">—</span></span><span>na vaquinha<small data-vq-faixa>valor ainda não conectado</small></span></li>
+    <li><span class="fx-n ip-n">wildzone.net</span><span>IP da rede WildZone<small>Full PvP Aqua em destaque</small></span></li>
+    <li><span class="fx-n">23</span><span>anos, Educação Física<small>Minecraft e treino</small></span></li>
+  </ul>
+</section>
+
+<section class="resumo-sec sec" id="resumo" aria-labelledby="t-res">
   <div class="wrap">
-    <h2 id="t-cat" class="rv">Catálogo</h2>
-    <p class="resumo">O BielBR é o canal e o portal do Gabriel Lorenzetti. Minecraft é o hobby principal, o treino vem em segundo, e a WildZone é a rede de games da comunidade. Cada área abaixo tem a sua própria página.</p>
-    <div class="tiles">
-      ${tile('sobre.html', 'mata', 'Sobre mim', 'Quem está por trás do BielBR: a rotina, a academia que virou família e por que o canal existe.')}
-      ${tile('portal.html', 'agua', 'Portal de Memórias', 'Quatro fotos reais para trocar: retrato, rotina, treino e equipe.')}
-      ${tile('redes.html', 'mangue', 'Redes', 'YouTube e Instagram com cada número separado. As outras redes entram quando os perfis forem confirmados.')}
-      ${tile('episodio.html', 'mar', 'Episódio de Minecraft', 'O episódio do canal, com o link direto para assistir no YouTube.')}
-      ${tile('wildzone.html', 'mata', 'WildZone', 'A rede de servidores da comunidade, com o Full PvP Aqua em destaque e o IP para copiar.', 'dest')}
-      ${tile('apoio.html', 'ambar', 'Vaquinha', 'Apoie o criador de conteúdo na vaquinha oficial.<span class="vq-chip" data-vq-chip hidden>Arrecadado: <b data-vq="total">—</b></span>')}
+    <h2 id="t-res" class="rv">Resumo geral</h2>
+    <p class="resumo">Tudo do BielBR num lugar só. Cada bloco tem um resumo e leva à página completa da área.</p>
+    <div class="bento">
+      <article class="card c-sobre" data-bioma="mata">
+        <h3><a href="sobre.html">Sobre mim</a></h3>
+        <p>Sou o Gabriel Lorenzetti, o BielBR. Tenho 23 anos, sou casado e estudo Educação Física. Ajudo a gerir uma equipe de academia que virou família. Minecraft é meu hobby principal e o treino vem em segundo.</p>
+        <a class="mais" href="sobre.html">Ler tudo</a>
+      </article>
+      <article class="card c-portal" data-bioma="agua">
+        <h3><a href="portal.html">Portal de Memórias</a></h3>
+        <p>Quatro fotos reais para trocar: retrato, rotina, treino e equipe.</p>
+        <a class="mini-fotos" href="portal.html" aria-label="Abrir o Portal de Memórias">
+          <img src="assets/web/retrato.webp" alt="Retrato de Gabriel" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="assets/web/rotina.webp" alt="Gabriel em um elevador de aço" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="assets/web/treino.webp" alt="Dupla de treino num galpão com mural" width="720" height="1280" loading="lazy" decoding="async">
+          <img src="assets/web/equipe.webp" alt="Equipe da academia" width="951" height="1280" loading="lazy" decoding="async">
+        </a>
+        <a class="mais" href="portal.html">Abrir o portal</a>
+      </article>
+      <article class="card c-redes" data-bioma="mangue">
+        <h3><a href="redes.html">Redes</a></h3>
+        <ul class="lista-redes">
+          <li><strong>YouTube</strong> 90 inscritos <a class="ext" href="https://www.youtube.com/channel/UCZAX7bu0mp73Pd51FLk-CvA" target="_blank" rel="noopener">abrir</a></li>
+          <li><strong>Instagram</strong> @gabriellorenzetti <a class="ext" href="https://www.instagram.com/gabriellorenzetti/" target="_blank" rel="noopener">abrir</a></li>
+          <li class="pend"><strong>TikTok, Twitch e Instagram Minecraft</strong> link em breve</li>
+        </ul>
+        <a class="mais" href="redes.html">Ver o placar</a>
+      </article>
+      <article class="card c-ep" data-bioma="mar">
+        <h3><a href="episodio.html">Episódio de Minecraft</a></h3>
+        <a class="thumb" href="https://youtu.be/HGYB3X8IAEQ" target="_blank" rel="noopener" aria-label="Assistir ao episódio de Minecraft no YouTube">
+          <img src="assets/web/farm.jpg" alt="Miniatura do episódio: personagem de Minecraft diante de uma fazenda automática, com o texto Farm OP" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="play" aria-hidden="true"><span>▶</span></span>
+        </a>
+        <a class="mais" href="episodio.html">Ver a página do episódio</a>
+      </article>
+      <article class="card c-wild" data-bioma="mata">
+        <h3><a href="wildzone.html">WildZone</a></h3>
+        <p>A rede de servidores da comunidade. <strong class="dest-nome">Full PvP Aqua</strong> é o servidor em destaque.</p>
+        <div class="ip">
+          <code id="ip">wildzone.net</code>
+          <button class="btn btn-main" id="copiar" type="button"><span class="ico" aria-hidden="true">⧉</span><span id="copiar-txt">Copiar IP</span></button>
+        </div>
+        <p class="estado-ip" id="estado-ip" role="status" aria-live="polite"></p>
+        <a class="mais" href="wildzone.html">Abrir a WildZone</a>
+      </article>
+      <article class="card c-vq" data-bioma="ambar">
+        <h3><a href="apoio.html">Vaquinha</a></h3>
+        <p data-vq-vazio>Apoie o criador de conteúdo. O total aparece aqui quando o valor for conectado.</p>
+        <div data-vq-corpo hidden>
+          <p class="vq-total"><span data-vq="total">—</span></p>
+          <div class="vq-barra" role="img" aria-label="Progresso da meta"><i data-vq-barra></i></div>
+          <p class="vq-formula"><span data-vq="total">—</span> <i aria-hidden="true">÷</i> <span data-vq="meta">—</span> <i aria-hidden="true">=</i> <strong data-vq="pct">—</strong></p>
+        </div>
+        <a class="btn btn-main ext" href="${VAQUINHA_URL}" target="_blank" rel="noopener">Apoiar na vaquinha</a>
+        <a class="mais" href="apoio.html">Ver detalhes</a>
+      </article>
     </div>
   </div>
 </section>`,

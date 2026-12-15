@@ -57,6 +57,7 @@
     tweenTo({ total: d.total, meta: d.meta || 0, pct: pct, falta: d.meta ? Math.max(0, d.meta - d.total) : 0, doacoes: d.doacoes || 0 }, animate);
     var bar = document.querySelector('[data-vq-barra]');
     if (bar) bar.style.width = Math.min(100, pct).toFixed(1) + '%';
+    [].forEach.call(document.querySelectorAll('[data-vq-faixa]'), function (e) { e.textContent = d.meta ? 'meta de ' + brl.format(d.meta) : 'arrecadado até agora'; });
     var q = document.querySelector('[data-vq-quando]');
     if (q) {
       var dt = d.em ? new Date(d.em) : null;

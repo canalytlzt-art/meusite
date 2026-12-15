@@ -103,3 +103,10 @@ Repositório: https://github.com/canalytlzt-art/meusite (**público**). Por isso
 - O navegador consulta o arquivo a cada 20 s (pausa com a aba oculta). Se o total subir, **qualquer página** mostra o efeito (flash, anéis, moedas voxel, brilho no cabeçalho) e um aviso em texto. Com efeitos desligados ou movimento reduzido, só o aviso em texto.
 - **Não é tempo real da Abacashi.** Ler a página da Abacashi por scraping não é permitido pelas regras do projeto nem pelo navegador (CORS). Tempo real exige API/webhook da Abacashi + um backend pequeno com segredo guardado fora do site.
 - Testes: estado sem dados PASSOU; simulação `apoio.html?demo=1` PASSOU (contagem rolando, anéis, aviso); doação detectada ao abrir outra página (R$ 100→150) PASSOU; detecção por consulta periódica com a página aberta (150→200) PASSOU; limpeza do efeito em ~3 s PASSOU. NÃO TESTADO: reduced-motion real, celular, leitor de tela, link da Abacashi aberto de fato.
+
+---
+
+# Etapa 5: Resumo como página principal
+- `index.html` virou **Resumo**: abertura, faixa com 4 números (YouTube 90 conferido em 15/12/2026, vaquinha, IP da WildZone, perfil) e blocos de Sobre mim, Portal (4 miniaturas), Redes, Episódio, WildZone (com Copiar IP) e Vaquinha (total, barra e fórmula quando houver dado). Cada bloco leva à página completa.
+- O menu do topo é o catálogo de áreas, com ponto colorido por bioma e a página atual marcada.
+- Testado: desktop 1280 e celular 390 sem overflow; miniaturas corrigidas (altura do HTML vencia o `aspect-ratio`). NÃO TESTADO: teclado, reduced-motion, Copiar IP real na página inicial.
