@@ -507,3 +507,12 @@ html[data-fx="off"] .dc, .no-js .dc { display: none; }
   .hero-copy { padding-block: 24rem 3.5rem; }
 }
 html[data-fx="off"] .eu { transform: none; }
+
+/* retrato: um pouco maior e mais alto */
+.hero { min-height: min(42rem, 86svh); }
+.eu { bottom: 1%; height: 101%; }
+@media (max-width: 700px) {
+  .hero { min-height: 53rem; }
+  .eu { top: .8rem; height: 26rem; }
+  .hero-copy { padding-block: 27rem 3.5rem; }
+}
