@@ -21,8 +21,8 @@
   fxBtn.addEventListener('click', function () { setFx(!fx, true); });
 
   /* ---- 1. Entrada: onda (uma vez por sessão; a decisão foi tomada no <head>) ---- */
-  if (root.classList.contains('intro')) {
-    var spray = document.getElementById('spray');
+  var spray = document.getElementById('spray');
+  if (root.classList.contains('intro') && spray) {
     var html = '';
     for (var i = 0; i < 22; i++) {
       var g = i % 3 === 0;
@@ -35,7 +35,7 @@
   }
 
   /* ---- paralaxe por ponteiro (só mouse; toque não usa) ---- */
-  var targets = [document.getElementById('spawn'), document.getElementById('portal')];
+  var targets = [document.getElementById('spawn'), document.getElementById('portal')].filter(Boolean);
   var cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, raf = 0, visible = new Set();
   function apply() {
     cur.x += (goal.x - cur.x) * 0.12;
@@ -63,41 +63,23 @@
 
   /* ---- seções: cena entra na 1ª vez que aparece; pausa fora da tela ---- */
   var secs = [].slice.call(document.querySelectorAll('.sec'));
-  var navLinks = [].slice.call(document.querySelectorAll('.top nav a'));
   if ('IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         e.target.classList.toggle('vis', e.isIntersecting);
         if (e.isIntersecting) e.target.classList.add('in');
-        var p = e.target.id === 'sobre' ? document.getElementById('portal') : null;
-        if (p) { e.isIntersecting ? visible.add(p) : visible.delete(p); }
-        if (e.target.id === 'spawn') { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); }
+        var t = targets.filter(function (x) { return e.target === x || e.target.contains(x); })[0];
+        if (t) { e.isIntersecting ? visible.add(t) : visible.delete(t); }
       });
       if (!visible.size) { cancelAnimationFrame(raf); raf = 0; }
     }, { threshold: 0.2 });
     secs.forEach(function (s) { seen.observe(s); });
 
-    var activeId = null;
-    var act = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    secs.forEach(function (s) { act.observe(s); });
   } else {
     secs.forEach(function (s) { s.classList.add('in', 'vis'); });
-    visible.add(targets[0]); visible.add(targets[1]);
+    targets.forEach(function (t) { visible.add(t); });
   }
 
-  function setActive(id) {
-    var key = id === 'sobre' ? 'sobre' : id;
-    if (key === activeId) return;
-    activeId = key;
-    navLinks.forEach(function (a) {
-      var on = a.getAttribute('href') === '#' + key;
-      if (on) { a.setAttribute('aria-current', 'location'); if (fx) { a.classList.remove('onda'); void a.offsetWidth; a.classList.add('onda'); } }
-      else { a.removeAttribute('aria-current'); a.classList.remove('onda'); }
-    });
-  }
-  navLinks.forEach(function (a) { a.addEventListener('animationend', function () { a.classList.remove('onda'); }); });
 
   /* ---- links internos: onda no botão, navega na hora, realça o título ---- */
   function ripple(el, e) {
@@ -110,28 +92,23 @@
     setTimeout(function () { s.remove(); }, 600);
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href').length > 1) { a.style.position = a.style.position || ''; ripple(a, e); } /* sem preventDefault: o navegador navega e guarda o histórico */
+    var a = e.target.closest && e.target.closest('a[href$=".html"], a[href^="#"]');
+    if (a && !a.target && a.getAttribute('href').length > 1) ripple(a, e); /* sem preventDefault: o navegador navega e guarda o histórico */
   });
   function realcar() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var sec = id && document.getElementById(id);
-    if (!sec) return;
-    if (sec.classList.contains('sec')) sec.classList.add('in');
-    setActive(id);
-    if (!fx) return;
-    var t = sec.querySelector('h1, h2'); if (!t) return;
-    t.classList.remove('hl'); void t.offsetWidth; t.classList.add('hl');
+    var t = document.querySelector('main h1, main h2');
+    if (!t || !fx) return;
+    t.classList.add('hl');
     t.addEventListener('animationend', function f(ev) { if (ev.animationName === 'realce') { t.classList.remove('hl'); t.removeEventListener('animationend', f); } });
   }
-  window.addEventListener('hashchange', realcar);
-  if (location.hash) { realcar(); }
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && !root.classList.contains('intro')) setTimeout(realcar, 150); } catch (e) {}
 
   setFx(fx, false);
   reduce.addEventListener && reduce.addEventListener('change', function () { setFx(true, false); });
 
   /* ---- Portal de Memórias ---- */
   var portal = document.getElementById('portal');
+  if (portal) {
   var stage = portal.querySelector('.stage');
   var imgs = portal.querySelectorAll('.mem');
   var btns = portal.querySelectorAll('.escolha button');
@@ -146,12 +123,14 @@
       if (fx) { stage.classList.remove('rip'); void stage.offsetWidth; stage.classList.add('rip'); }
     });
   });
+  }
 
   /* ---- Copiar IP: confirmação e ícone aceso só depois de copiar de verdade ---- */
   var ipEl = document.getElementById('ip'), estado = document.getElementById('estado-ip');
-  var cbtn = document.getElementById('copiar'), ctxt = document.getElementById('copiar-txt'), cico = cbtn.querySelector('.ico');
+  var cbtn = document.getElementById('copiar');
+  var ctxt = cbtn && document.getElementById('copiar-txt'), cico = cbtn && cbtn.querySelector('.ico');
   var cto = 0;
-  document.getElementById('copiar').addEventListener('click', function () {
+  if (cbtn) cbtn.addEventListener('click', function () {
     var ip = ipEl.textContent.trim();
     function ok() {
       estado.textContent = 'IP copiado: ' + ip;
@@ -169,16 +148,4 @@
     else manual();
   });
 
-  /* ---- Vídeo: erro de mídia ---- */
-  var v = document.getElementById('video');
-  function falhou() {
-    if (v.parentNode.querySelector('.erro')) return;
-    var d = document.createElement('p');
-    d.className = 'erro'; d.setAttribute('role', 'alert');
-    d.innerHTML = 'Não foi possível carregar o vídeo. <a href="assets/web/bastidores.mp4">Abrir o arquivo direto</a>.';
-    v.parentNode.appendChild(d);
-  }
-  v.addEventListener('error', falhou, true);
-  v.querySelector('source').addEventListener('error', falhou);
-  v.addEventListener('play', function () { var e = v.parentNode.querySelector('.erro'); if (e) e.remove(); });
 })();

@@ -389,3 +389,31 @@ html[data-fx="off"] .wave { display: none !important; }
   .fg, .hero-bg, .p-back, .p-photo, .p-front, .edge-line { transform: none !important; }
 }
 @media (max-width: 700px) { .fern { width: 5rem; height: 5rem; } .fern.f2 { display: none; } }
+
+/* ---------- Páginas separadas ---------- */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.sec:not(.hero) h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 600; margin-bottom: 1rem; }
+.sec.solo { min-height: min(34rem, 70vh); display: grid; align-content: center; }
+.sobre.solo .wrap { grid-template-columns: minmax(0, 46rem); }
+.chama { margin-top: 1.6rem; }
+.apoio .caixa strong { color: var(--alerta); font-size: 1.15rem; display: block; margin-bottom: .4rem; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.4rem; border-top: 1px solid var(--aco); }
+.pager a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero { min-height: min(38rem, 80svh); }
+.hero-copy { padding-block: 4rem 4.5rem; }
+
+/* catálogo */
+.catalogo { padding-block: clamp(3.5rem, 8vw, 6rem); background: radial-gradient(60% 50% at 20% 0, rgba(8, 123, 154, .25), transparent), var(--fundo); }
+.catalogo h2 { margin-bottom: .8rem; }
+.resumo { font-size: 1.15rem; color: #d7e6f5; max-width: 60ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+.tile { --b: var(--ciano); position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.3rem 1.3rem 1.1rem 1.5rem; background: var(--painel); border: 1px solid var(--aco); border-left: 5px solid var(--b); color: var(--texto); text-decoration: none; overflow: hidden; transition: border-color .2s, transform .2s, background .2s; }
+.tile[data-bioma="mata"], .tile[data-bioma="mangue"] { --b: var(--verde); } .tile[data-bioma="mar"] { --b: var(--azul); } .tile[data-bioma="ambar"] { --b: var(--alerta); } .tile[data-bioma="agua"] { --b: var(--ciano); }
+.tile h3 { font-size: 1.5rem; }
+.tile p { margin: 0; color: var(--muted); font-size: 1rem; }
+.tile .abrir { margin-top: auto; padding-top: .5rem; color: var(--b); font-weight: 700; }
+.tile:hover, .tile:focus-visible { background: #14243a; border-color: var(--b); transform: translateY(-3px); }
+.tile.dest { grid-column: span 2; background: linear-gradient(135deg, rgba(8, 123, 154, .35), rgba(101, 212, 119, .12)), var(--painel); }
+.tile.dest h3 { font-size: 1.9rem; color: var(--verde); }
+@media (max-width: 640px) { .tile.dest { grid-column: auto; } }

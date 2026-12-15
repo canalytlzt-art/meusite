@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WildZone · BielBR</title>
+<meta name="description" content="WildZone: a rede de servidores da comunidade, com o Full PvP Aqua em destaque.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="assets/web/emblema.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){var d=document.documentElement,c=d.classList;c.remove("no-js");c.add("js");
+var red=matchMedia("(prefers-reduced-motion: reduce)").matches,off=false,seen=false;
+try{off=localStorage.getItem("bielbr-fx")==="off";seen=!!sessionStorage.getItem("bielbr-intro")}catch(e){}
+if(!red&&!off)c.add("js-fx");})();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/web/emblema.svg" alt="" width="30" height="30">BielBR</a>
+    <nav aria-label="Áreas do portal">
+      <ul>
+        <li><a href="index.html" data-bioma="agua">Catálogo</a></li>
+        <li><a href="sobre.html" data-bioma="mata">Sobre mim</a></li>
+        <li><a href="portal.html" data-bioma="agua">Portal</a></li>
+        <li><a href="redes.html" data-bioma="mangue">Redes</a></li>
+        <li><a href="episodio.html" data-bioma="mar">Episódio</a></li>
+        <li><a href="wildzone.html" data-bioma="mata" aria-current="page">WildZone</a></li>
+        <li><a href="apoio.html" data-bioma="ambar">Vaquinha</a></li>
+      </ul>
+    </nav>
+    <button class="fx" id="fx" type="button" aria-pressed="true">Efeitos: ligados</button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="wild sec solo" id="wildzone" aria-labelledby="t-wild">
+  <div class="scene" aria-hidden="true"><i class="root r1"></i><i class="root r2"></i><i class="root r3"></i><i class="moss"></i><i class="spore s1"></i><i class="spore s2"></i><i class="spore s3"></i><i class="spore s4"></i><i class="spore s5"></i></div>
+  <div class="wrap">
+    <div class="wild-main">
+      <h1 id="t-wild" class="t-plate"><span>WildZone</span></h1>
+      <p>A rede de servidores da nossa comunidade.</p>
+      <div class="ip">
+        <code id="ip">wildzone.net</code>
+        <button class="btn btn-main" id="copiar" type="button"><span class="ico" aria-hidden="true">⧉</span><span id="copiar-txt">Copiar IP</span></button>
+      </div>
+      <p class="estado-ip" id="estado-ip" role="status" aria-live="polite"></p>
+    </div>
+    <div class="wild-side">
+      <article class="destaque">
+        <h2>Full PvP Aqua</h2>
+        <p>O servidor em destaque da rede. Entre pelo IP ao lado ou pelo site da WildZone.</p>
+      </article>
+      <a class="btn btn-line portal-wz ext" href="https://wildzone.net/" target="_blank" rel="noopener">Visitar o site da WildZone</a>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager wrap" aria-label="Navegar entre áreas">
+    <a href="index.html">Voltar ao catálogo</a><a href="apoio.html">Próxima área: Vaquinha</a>
+  </nav>
+<footer><p>BielBR · Gabriel Lorenzetti. Protótipo privado, não publicado.</p></footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

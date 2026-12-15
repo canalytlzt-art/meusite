@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Memórias · BielBR</title>
+<meta name="description" content="Fotos reais do BielBR: retrato, rotina, treino e equipe.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="assets/web/emblema.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){var d=document.documentElement,c=d.classList;c.remove("no-js");c.add("js");
+var red=matchMedia("(prefers-reduced-motion: reduce)").matches,off=false,seen=false;
+try{off=localStorage.getItem("bielbr-fx")==="off";seen=!!sessionStorage.getItem("bielbr-intro")}catch(e){}
+if(!red&&!off)c.add("js-fx");})();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/web/emblema.svg" alt="" width="30" height="30">BielBR</a>
+    <nav aria-label="Áreas do portal">
+      <ul>
+        <li><a href="index.html" data-bioma="agua">Catálogo</a></li>
+        <li><a href="sobre.html" data-bioma="mata">Sobre mim</a></li>
+        <li><a href="portal.html" data-bioma="agua" aria-current="page">Portal</a></li>
+        <li><a href="redes.html" data-bioma="mangue">Redes</a></li>
+        <li><a href="episodio.html" data-bioma="mar">Episódio</a></li>
+        <li><a href="wildzone.html" data-bioma="mata">WildZone</a></li>
+        <li><a href="apoio.html" data-bioma="ambar">Vaquinha</a></li>
+      </ul>
+    </nav>
+    <button class="fx" id="fx" type="button" aria-pressed="true">Efeitos: ligados</button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="sobre sec" id="sobre" aria-labelledby="t-portal">
+  <div class="scene" aria-hidden="true"><i class="fern f1"></i><i class="fern f2"></i><i class="fern f3"></i></div>
+  <div class="wrap">
+    <div>
+      <h1 id="t-portal" class="t-fog"><span>Portal de Memórias</span></h1>
+      <p>Pedaços do caminho até aqui. Escolha uma lembrança e a cena muda de luz. No computador, mexa o mouse sobre a foto para sentir a profundidade; no celular, use os botões.</p>
+      <p>As fotos são mostradas inteiras, sem recorte nos rostos.</p>
+    </div>
+    <div class="portal" id="portal" data-mem="retrato" role="group" aria-label="Portal de Memórias">
+      <div class="stage" data-mem="retrato">
+        <div class="p-back" aria-hidden="true"><img src="assets/web/spawn.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <div class="p-photo">
+          <img class="mem is-on" data-mem="retrato" src="assets/web/retrato.webp" width="720" height="1280" alt="Retrato de Gabriel olhando para a câmera, com piso escuro ao fundo" decoding="async">
+          <img class="mem" data-mem="rotina" src="assets/web/rotina.webp" width="720" height="1280" alt="Gabriel olhando para a câmera dentro de um elevador de aço, com uma mochila verde" loading="lazy" decoding="async">
+          <img class="mem" data-mem="treino" src="assets/web/treino.webp" width="720" height="1280" alt="Dupla de treino posando lado a lado, de braços levantados, num galpão com mural colorido" loading="lazy" decoding="async">
+          <img class="mem" data-mem="equipe" src="assets/web/equipe.webp" width="951" height="1280" alt="Grupo da equipe da academia sorrindo para a foto em um espaço coberto" loading="lazy" decoding="async">
+        </div>
+        <div class="p-fog" aria-hidden="true"></div>
+        <div class="edge-line" aria-hidden="true"></div>
+        <div class="p-ripple" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="p-front" aria-hidden="true"><i class="leaf pl1"></i><i class="leaf pl2"></i><i class="cube a"></i><i class="cube b"></i><i class="cube c"></i><i class="crystal"></i></div>
+      </div>
+      <p class="legenda" id="legenda" aria-live="polite">Retrato: o rosto por trás do nome BielBR.</p>
+      <div class="escolha" role="group" aria-label="Escolher memória">
+        <button type="button" data-mem="retrato" data-legenda="Retrato: o rosto por trás do nome BielBR." aria-pressed="true">Retrato</button>
+        <button type="button" data-mem="rotina" data-legenda="Rotina: um dia comum, em movimento." aria-pressed="false">Rotina</button>
+        <button type="button" data-mem="treino" data-legenda="Treino: o esforço fica melhor em dupla." aria-pressed="false">Treino</button>
+        <button type="button" data-mem="equipe" data-legenda="Equipe: a academia que virou família." aria-pressed="false">Equipe</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pager wrap" aria-label="Navegar entre áreas">
+    <a href="index.html">Voltar ao catálogo</a><a href="redes.html">Próxima área: Redes</a>
+  </nav>
+<footer><p>BielBR · Gabriel Lorenzetti. Protótipo privado, não publicado.</p></footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

@@ -83,3 +83,13 @@ Three.js ficou de fora: as fotos são planos 2D e a profundidade já vem dos tr�
 
 ## Git
 Repositório: https://github.com/canalytlzt-art/meusite (**público**). Por isso fotos reais, capa/vídeo e `assets/originais/` ficam no `.gitignore`; o repositório tem só código e arte de cenário. Skills de terceiros também ficam só local.
+
+---
+
+# Etapa 3: reorganização em páginas
+- `index.html` = catálogo com resumo geral e 6 áreas; cada área tem página própria: `sobre`, `portal`, `redes`, `episodio`, `wildzone`, `apoio` (vaquinha).
+- Bastidores foi removido do catálogo, do menu e das páginas (a mídia continua em `assets/web`, sem uso).
+- Vaquinha: sem link validado, mostra "Link em breve". Quando houver, preencher `VAQUINHA_URL` em `build.js` e rodar `node build.js`. Nenhuma chave de pagamento inventada.
+- Páginas são geradas por `build.js`. Links antigos `index.html#wildzone` etc. redirecionam para as novas páginas.
+- Testado: 7 páginas respondem 200, 1 h1 por página, item atual do menu correto, sem imagens quebradas nem overflow (1200 px), troca das 4 fotos e paralaxe na página do portal, redirecionamento de âncora. Não testado: celular nas novas páginas, teclado, reduced-motion.
+- Fotos reais: o repositório é público; o commit com as fotos está só local, no branch `fotos-privadas`.
