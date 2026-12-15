@@ -52,3 +52,34 @@ Mouse move os planos a velocidades diferentes (4/7/12 px); toque não depende de
 - Contadores automáticos: exigem IDs, autorização das APIs oficiais e backend; nada foi implementado.
 - Capturas de tela não foram salvas em arquivo (só vistas na sessão).
 - Validar com o Gabriel o uso das fotos e a audiência antes de qualquer publicação; a página tem `noindex`.
+
+---
+
+# Etapa 2: animações WildZone (CSS/JS puros, sem Three.js)
+
+Three.js ficou de fora: as fotos são planos 2D e a profundidade já vem dos três planos CSS; o pacote npm (~2 MB) não se justifica. Sem WebGL não há o que falhar.
+
+| Critério | Resultado | Prova |
+|---|---|---|
+| Onda de entrada em 3 momentos, ≤1,2 s, não bloqueia cliques | PASSOU (visual) | 2 quadros capturados durante a entrada (título atrás da espuma, água sobre o botão, CTA visível); `pointer-events:none`; remove-se em 1,3 s |
+| Executa 1x por sessão | PASSOU | flag em `sessionStorage` conferida |
+| Link direto com âncora não toca a abertura | PASSOU | sem classe `intro`, sem flag |
+| Títulos por seção (brilho, névoa, telemetria, placa de pedra, reflexo) | PASSOU (parcial visual) | Redes, WildZone e Bastidores vistos em captura; névoa de "Sobre mim" e brilho do título não vistos em quadro |
+| Redes: indicadores acendem, sem contagens animadas | PASSOU | captura; o 90 é texto fixo |
+| WildZone com Full PvP Aqua em destaque, sem dados inventados | PASSOU | leitura do HTML; IP e destinos inalterados |
+| Menu: prévia hover/foco 200 ms, seção ativa, onda curta | PASSOU | `aria-current` e classe de onda conferidos |
+| Link interno: onda no botão, navega na hora, título realçado 1x, Voltar funciona | PASSOU | JS: hash, `.rp`, `.hl` removida, `history.back()` |
+| Links externos mantêm `noopener`, sem tela intermediária | PASSOU | atributos conferidos; feedback por CSS em hover/foco/pressionar (visual NÃO TESTADO) |
+| "Link em breve" sem link inventado | PASSOU | texto no HTML |
+| Copiar IP acende só após copiar | PASSOU (lógica) | confirmação só no `then`; cópia real NÃO TESTADA neste ambiente |
+| Galeria: ondulação ao trocar, folhagem só nas bordas, equipe sem camada frontal | PASSOU | capturas mobile (retrato, equipe) |
+| Efeitos desligados | PASSOU | 0 animações rodando |
+| `prefers-reduced-motion` | NÃO TESTADO | regra CSS + `js-fx` não é ativado; sem emulação aqui |
+| Cenas pausam fora da tela / aba oculta | NÃO TESTADO em medição | `animation-play-state` por `.vis`; rAF pausa com `document.hidden` |
+| Mobile 390 sem overflow | PASSOU | scrollWidth = 390 |
+| Teclado e toque reais em todos os itens | NÃO TESTADO | só cliques por script |
+| Clipe de vídeo da entrada e da navegação | NÃO ENTREGUE | sem gravador de vídeo disponível; só quadros |
+| Capturas salvas em arquivo | NÃO ENTREGUE | vistas na sessão |
+
+## Git
+Repositório: https://github.com/canalytlzt-art/meusite (**público**). Por isso fotos reais, capa/vídeo e `assets/originais/` ficam no `.gitignore`; o repositório tem só código e arte de cenário. Skills de terceiros também ficam só local.
