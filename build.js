@@ -2,6 +2,8 @@
 const fs = require('fs');
 
 /* Quando a vaquinha for validada, coloque o link oficial aqui (nunca invente um). */
+/* Endereço do backend (Worker) que entrega o total. Vazio = usa data/vaquinha.json. */
+const VQ_ENDPOINT = process.env.VQ_ENDPOINT || '';
 const VAQUINHA_URL = 'https://www.abacashi.com/vaquinha/upgradebielbr';
 
 const NAV = [
@@ -36,6 +38,7 @@ function layout({ file, title, desc, body, home = false }) {
 <meta name="description" content="${desc}">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070C16">
+${VQ_ENDPOINT ? `<meta name="vq-endpoint" content="${VQ_ENDPOINT}">\n` : ''}
 <link rel="icon" href="assets/web/emblema.svg" type="image/svg+xml">
 ${home ? '<link rel="preload" as="image" href="assets/web/spawn.webp" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="css/style.css">
 <script>

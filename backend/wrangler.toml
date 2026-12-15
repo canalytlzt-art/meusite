@@ -1,0 +1,10 @@
+name = "bielbr-vaquinha"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Troque pelo id que o comando "wrangler kv namespace create VAQUINHA" mostrar.
+kv_namespaces = [{ binding = "VAQUINHA", id = "COLE_O_ID_DO_KV_AQUI" }]
+
+[vars]
+# Endereço(s) do seu site, separados por vírgula. Sem barra no final.
+ALLOWED_ORIGIN = "https://SEU-SITE-AQUI"

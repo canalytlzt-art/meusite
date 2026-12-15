@@ -1,0 +1,18 @@
+import worker from './worker.js';
+const mem = new Map();
+const env = { UPDATE_TOKEN: 'segredo-de-teste', ALLOWED_ORIGIN: 'https://meu.site', VAQUINHA: { get: async (k, t) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), put: async (k, v) => mem.set(k, v) } };
+const call = (m, body, h = {}) => worker.fetch(new Request('https://w.dev/vaquinha', { method: m, headers: { 'Content-Type': 'application/json', ...h }, body: body && JSON.stringify(body) }), env);
+const r = []; const t = async (nome, p, esperado) => { const res = await p; const ok = res.status === esperado; r.push(ok); console.log(ok ? 'OK   ' : 'FALHA', nome, res.status); return res; };
+await t('GET vazio', call('GET'), 200);
+await t('POST sem token', call('POST', { arrecadado: 10 }), 401);
+await t('POST token errado', call('POST', { arrecadado: 10 }, { Authorization: 'Bearer x' }), 401);
+await t('POST negativo', call('POST', { arrecadado: -5 }, { Authorization: 'Bearer segredo-de-teste' }), 400);
+await t('POST texto', call('POST', { arrecadado: '10' }, { Authorization: 'Bearer segredo-de-teste' }), 400);
+await t('POST sem valor', call('POST', {}, { Authorization: 'Bearer segredo-de-teste' }), 400);
+await t('POST válido', call('POST', { arrecadado: 150, meta: 1000, doacoes: 6 }, { Authorization: 'Bearer segredo-de-teste' }), 200);
+await t('POST só total (mantém meta)', call('POST', { arrecadado: 200 }, { Authorization: 'Bearer segredo-de-teste' }), 200);
+const g = await call('GET', undefined, { Origin: 'https://meu.site' }); const d = await g.json();
+const ok2 = d.arrecadado === 200 && d.meta === 1000 && d.doacoes === 6 && g.headers.get('Access-Control-Allow-Origin') === 'https://meu.site'; r.push(ok2); console.log(ok2 ? 'OK   ' : 'FALHA', 'GET devolve total, meta mantida e CORS do site', d);
+const g2 = await call('GET', undefined, { Origin: 'https://outro.site' }); const ok3 = !g2.headers.get('Access-Control-Allow-Origin'); r.push(ok3); console.log(ok3 ? 'OK   ' : 'FALHA', 'origem desconhecida sem CORS');
+await t('OPTIONS', call('OPTIONS', undefined, { Origin: 'https://meu.site' }), 204);
+process.exit(r.every(Boolean) ? 0 : 1);

@@ -8,6 +8,8 @@
   var POLL_MS = 20000, TWEEN_MS = 1000;
   var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var DEMO = /[?&]demo=1/.test(location.search) && !!document.getElementById('vq');
+  var meta = document.querySelector('meta[name="vq-endpoint"]');
+  var ENDPOINT = meta && /^https:\/\//.test(meta.content) || meta && /^http:\/\/127\.0\.0\.1/.test(meta.content) ? meta.content : 'data/vaquinha.json';
   var els = {};
   [].forEach.call(document.querySelectorAll('[data-vq]'), function (e) { (els[e.dataset.vq] = els[e.dataset.vq] || []).push(e); });
   var shown = { total: 0, meta: 0, pct: 0, falta: 0, doacoes: 0 };
@@ -97,7 +99,7 @@
 
   function load() {
     if (document.hidden || DEMO) return;
-    fetch('data/vaquinha.json?t=' + Date.now(), { cache: 'no-store' })
+    fetch(ENDPOINT + (ENDPOINT.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { apply(d, { animateFirst: true }); })
       .catch(function () { if (!cur) setVisible(false); /* mantém o último valor conhecido na tela */ });
