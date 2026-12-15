@@ -1,0 +1,54 @@
+# BielBR · Aqua Grid — protótipo do zero (prévia local privada)
+
+Não é uma evolução do portal existente: o checkout não estava disponível. Nada foi publicado, enviado ou alterado fora desta pasta.
+
+## Como rodar
+Qualquer servidor estático na raiz serve (o vídeo precisa de HTTP, não de `file://`). Exemplo com Node:
+`node servidor.js . 5173` e abrir http://127.0.0.1:5173/ (ou `npx serve .`).
+Para reverter: apague esta pasta. Não há Git, banco nem infraestrutura envolvidos.
+
+## Arquivos
+- `index.html`, `css/style.css`, `js/app.js`: tudo o que é código (HTML/CSS/JS puros, sem dependências, sem bundler).
+- `assets/web/`: mídia otimizada do pacote. `assets/originais/` **não foi copiado** (fica fora do deploy).
+- `.claude/skills/`: as duas skills instaladas na etapa anterior.
+
+## Arquitetura (planos)
+1. **Fundo**: `spawn.webp` escurecido, com tom por memória; desloca 4 px.
+2. **Foto**: foto real inteira (sem WebGL, sem deformar), máscara só nas bordas (corte voxel nos cantos + fade vertical/horizontal), perspectiva CSS com inclinação até 5° e 7 px.
+3. **Primeiro plano**: cubos e cristal só nos cantos, 12 px; some na foto de equipe.
+Mouse move os planos a velocidades diferentes (4/7/12 px); toque não depende de hover; efeitos pausam fora da tela e com a aba oculta.
+
+**Three.js não foi adotado.** O pacote npm (r187) tem ~2 MB sem minificar, sem ganho visível sobre planos CSS 3D para fotos planas, e o prompt exige justificar a dependência. A skill `threejs-animation` não foi exercida nesta sessão (ela só passa a valer depois de reabrir a sessão). O teste com Three.js segue possível como camada extra, com este CSS como fallback.
+
+## Critérios
+| Critério | Resultado | Prova |
+|---|---|---|
+| Âncoras Spawn, Sobre, Portal, Redes, Episódio, WildZone, Apoio, Bastidores existem | PASSOU | checagem por JS (8/8 ids) |
+| Troca de memória: botão, `aria-pressed`, foto, legenda, 4 memórias | PASSOU | JS + capturas de Retrato, Rotina, Treino, Equipe (desktop) |
+| Rostos íntegros e sem deformação (retrato, rotina, treino, equipe inteira) | PASSOU | captura visual; imagens com `object-fit`, sem escala não uniforme |
+| Planos respondem a velocidades diferentes | PASSOU | transformações medidas 4:7:12; inclinação ≈4,4° perto do canto |
+| Efeitos ligar/desligar | PASSOU | `data-fx` e `aria-pressed` conferidos |
+| Sem JS: fotos, bio, botões de link continuam | PASSOU | simulado com classe `no-js` (4 fotos visíveis); não testado com JS realmente desativado |
+| Sem 3D/WebGL | PASSOU | não existe WebGL no protótipo |
+| Sem overflow horizontal em 360, 390, 768, 1440, 1920 | PASSOU | `scrollWidth` ≤ largura |
+| Mobile 390×844: hero e portal legíveis | PASSOU | capturas; um cubo cobria o botão e foi corrigido |
+| Vídeo sem autoplay, controles nativos, `preload=none`, capa | PASSOU | atributos conferidos |
+| Reprodução real do vídeo e mensagem de erro de mídia | NÃO TESTADO | só o código existe |
+| Copiar IP | PARCIAL | caminho de contingência (IP selecionado + aviso) PASSOU; escrita real na área de transferência NÃO TESTADA (exige gesto real do usuário) |
+| Links YouTube, episódio, Instagram, WildZone corretos | PASSOU | URLs conferidas; abertura real NÃO TESTADA |
+| Sem Pix inventado; redes sem perfil mostram "ainda não confirmado" | PASSOU | texto conferido |
+| Métricas: 90 YouTube marcado como valor de 15/12/2026, total parcial | PASSOU | leitura do HTML |
+| Teclado completo, foco visível | NÃO TESTADO | foco visível definido no CSS; navegação por Tab não percorrida |
+| Contraste AA sobre fotos/cenário | NÃO TESTADO | só os pares do pacote (texto/painel etc.) |
+| `prefers-reduced-motion` | NÃO TESTADO | regra no CSS; sem emulação |
+| Playwright, Chrome + outro motor, 5 tamanhos de ponta a ponta | NÃO TESTADO | usei o navegador embutido do app (um motor); Playwright não está instalado |
+| LCP, INP, CLS | NÃO TESTADO | sem medição de laboratório |
+| Variantes de tamanho de imagem (srcset) | FALHOU | só existe uma resolução por foto no pacote; sem ferramenta de conversão WebP aqui |
+| Hero antes/depois (linha de base) | NÃO APLICÁVEL | não havia portal para comparar |
+
+## Pendências
+- Checkout real do portal, se a evolução (e não protótipo) ainda for desejada.
+- Perfis de TikTok, Twitch e Instagram Minecraft; campanha de apoio validada.
+- Contadores automáticos: exigem IDs, autorização das APIs oficiais e backend; nada foi implementado.
+- Capturas de tela não foram salvas em arquivo (só vistas na sessão).
+- Validar com o Gabriel o uso das fotos e a audiência antes de qualquer publicação; a página tem `noindex`.

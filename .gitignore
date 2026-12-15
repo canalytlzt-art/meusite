@@ -1,0 +1,13 @@
+# Repositório PÚBLICO: nada de fotos/vídeo reais de pessoas nem originais privados
+assets/originais/
+assets/web/retrato.webp
+assets/web/rotina.webp
+assets/web/treino.webp
+assets/web/equipe.webp
+assets/web/gabriel-retrato.webp
+assets/web/gabriel-perfil.webp
+assets/web/capa-video.webp
+assets/web/bastidores.mp4
+# skills de terceiros (licenças próprias) ficam só na máquina
+.claude/
+node_modules/
